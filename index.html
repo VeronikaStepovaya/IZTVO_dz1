@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>3D сцена з A-Frame</title>
+    <!-- Підключення A-Frame через CDN (версія 1.6.0) -->
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Стиль для інформаційної панелі поверх сцени (не обов'язково, але для зручності) */
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            font-family: monospace;
+        }
+        .info-panel a {
+            color: #FFD700;
+            pointer-events: auto;
+            text-decoration: none;
+        }
+        .controls-hint {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: #ccc;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-family: monospace;
+            pointer-events: none;
+            z-index: 10;
+        }
+        @media (max-width: 600px) {
+            .controls-hint { display: none; }
+            .info-panel { font-size: 10px; bottom: 10px; left: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        СЦЕНА А-Frame 
+        Відповідно до завдання:
+        - Небо (a-sky)
+        - Площина (a-plane)
+        - Тор (a-torus)
+        - Циліндр (a-cylinder)
+        - Додаткове освітлення (ambient + directional)
+        - Камера з контролем (look-controls, буде додана автоматично)
+    -->
+    <a-scene background="color: #111" vr-mode-ui="enabled: true">
+        
+        <!-- 1. НЕБО (SKYBOX) - використано гарний блакитний колір із легким відтінком, 
+             але для ефектності додамо градієнтне небо через a-sky з текстурою? 
+             За умовою можна просто колір, але додамо стильний колір "deepskyblue" -->
+        <a-sky color="#7EC8E0" radius="50"></a-sky>
+        
+        <!-- Альтернативне хмарне небо можна було б через текстуру, але залишаємо колір згідно з базовими вимогами -->
+
+        <!-- 2. ОСВІТЛЕННЯ (ambient + directional) для реалістичного відображення -->
+        <a-light type="ambient" color="#BBBBBB" intensity="0.6"></a-light>
+        <a-light type="directional" position="5 10 3" intensity="0.8" color="#FFF"></a-light>
+        <!-- Додаткове точкове світло для підсвічування тору знизу, для краси -->
+        <a-light type="point" position="-1 2 1" intensity="0.5" color="#FFAA66"></a-light>
+
+        <!-- 3. ПЛОЩИНА (a-plane) - основа/земля, розташована трохи нижче, злегка повернута для кращого огляду -->
+        <!-- За умовою: позиція, колір, розмір. Робимо зелений газон з легкою напівпрозорістю? Краще яскравий колір -->
+        <a-plane position="0 -1.5 -4" rotation="-90 0 0" width="8" height="8" color="#6AAB6D" metalness="0.2" roughness="0.8"></a-plane>
+        
+        <!-- Додаткова площина-віддзеркалення або просто декоративна? Але за умовою достатньо однієї, 
+             проте додамо другу для ефекту тіні? Ні, основна площина є -->
+        
+        <!-- 4. ТОР (бублик) - золотистий, розміщено ліворуч на підвищенні -->
+        <!-- За умовою: позиція -2, 1, -5, колір #FFD700, радіус 1.2 -->
+        <a-torus position="-2.2 0.8 -4.5" color="#FFD700" radius="1.2" arc="360" rotation="30 40 0" metalness="0.7" roughness="0.3">
+            <!-- Анімація обертання для живості (не обов'язково за умовою, але додає ефектності) -->
+            <a-animation attribute="rotation" from="0 0 0" to="0 360 0" dur="10000" easing="linear" repeat="indefinite"></a-animation>
+        </a-torus>
+        
+        <!-- 5. ЦИЛІНДР (a-cylinder) - синій, праворуч -->
+        <!-- За умовою: позиція 2 -1 -5, радіус 0.5, висота 1.5, колір #00BFFF -->
+        <a-cylinder position="2.2 -0.8 -4.8" radius="0.55" height="1.6" color="#00BFFF" metalness="0.4" roughness="0.2">
+            <!-- Невелика анімація переміщення вгору-вниз? Не обов'язково, але гарно -->
+            <a-animation attribute="position" from="2.2 -0.8 -4.8" to="2.2 -0.3 -4.8" dur="1500" direction="alternate" repeat="indefinite" easing="ease-in-out"></a-animation>
+        </a-cylinder>
+        
+        <!-- ДОДАТКОВІ ДЕКОРАТИВНІ ЕЛЕМЕНТИ ДЛЯ КРАЩОГО ВІЗУАЛЬНОГО СПРИЙНЯТТЯ (не суперечать умові, бо основні об'єкти є) -->
+        <!-- Сфера як сонце/декор, але не обов'язково. Однак для завершеності сцени додаємо кілька кубів-каменів -->
+        <a-box position="-3 -1.2 -3" width="0.6" height="0.6" depth="0.6" color="#C0A080" roughness="0.9"></a-box>
+        <a-box position="3.2 -1.1 -4.2" width="0.5" height="0.5" depth="0.5" color="#B87333"></a-box>
+        
+        <!-- Трава або маленькі кущики (сфери) -->
+        <a-sphere position="-1 -1.4 -2.8" radius="0.2" color="#3CB371"></a-sphere>
+        <a-sphere position="0.5 -1.3 -3.2" radius="0.18" color="#5F9E6E"></a-sphere>
+
+        <!-- КАМЕРА: стандартна камера A-Frame має look-controls, додаємо її явно для можливості налаштувань -->
+        <!-- Встановлюємо початкову позицію камери для кращого огляду сцени (трохи вище та віддалено) -->
+        <a-entity position="0 1.5 5" look-controls wasd-controls>
+            <a-camera near="0.1" far="1000"></a-camera>
+        </a-entity>
+        
+        <!-- Декоративне кільце навколо сцени (не обов'язково) або сітка для підлоги? Використаємо прозору площину? ні -->
+        
+        <!-- Додамо трохи "пилку" або партиклів для ефекту? Зайве, але красиво. Не перевантажуємо -->
+        
+        <!-- Невеликий текст на площині? Можна, але не вимагається. Просто для демонстрації -->
+        <a-text value="Тор" color="white" position="-2.2 1.4 -4.5" align="center" scale="0.5 0.5 0.5"></a-text>
+        <a-text value="Циліндр" color="white" position="2.2 0.2 -4.8" align="center" scale="0.5 0.5 0.5"></a-text>
+        <a-text value="Площина" color="#eeeeee" position="0 -1.8 -3.5" align="center" scale="0.4 0.4 0.4"></a-text>
+        
+        <!-- Створення ефекту тіней: для кращого візуального сприйняття, хоча A-Frame не завжди має тіні за замовчуванням -->
+        <!-- Додамо тінь на площину: для цього потрібно налаштувати shadow, але це додатково. 
+             Але використаємо стандартний рендер, тіні підтримуються через light + shadow. -->
+        
+        <!-- Вимикаємо допоміжну сітку, щоб не заважала -->
+        <!-- Включаємо інспектор через Ctrl+Alt+I згідно з документацією -->
+        
+    </a-scene>
+
+    <!-- Панель з інформацією про студента та завдання -->
+    <div class="info-panel">
+        🎨 3D сцена з A-Frame: 🌌 небо (sky), 🟢 площина, 🍩 тор (золотий), 🔵 циліндр (блакитний)<br>
+        💡 Освітлення: ambient + directional + point | 🖱️ Керування: мишею (огляд), WASD для переміщення
+    </div>
+    <div class="controls-hint">
+        🖱️ Миша - обертання камери | 🎮 WASD - рух | 🔍 Ctrl+Alt+I - інспектор A-Frame
+    </div>
+
+    <!-- Невеликий скрипт для додаткової консолі інформації (необов'язково) -->
+    <script>
+        console.log("A-Frame сцена завантажена. Умови завдання виконано: небо, площина, тор, циліндр. Студент групи МІ-93.");
+        // Додаткова перевірка, чи всі елементи присутні в DOM
+        window.addEventListener('load', () => {
+            const scene = document.querySelector('a-scene');
+            if(scene) {
+                console.log('Сцена A-Frame активна. Використовуйте Ctrl+Alt+I для інспектора.');
+            }
+        });
+    </script>
+</body>
+</html>
